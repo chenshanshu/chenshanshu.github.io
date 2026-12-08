@@ -29,14 +29,80 @@
 
 
 <body>
-<div class="progress-bar-container">
-    
-        <span class="scroll-progress-bar"></span>
-    
+.progress-bar-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: $z-index-9;
 
-    
-</div>
+  if (hexo-config('pjax.enable') == true) {
 
+    .pjax-progress-bar {
+      position: absolute;
+      top: 0;
+      left: 0;
+      height: 2px;
+      width: 0;
+      background: var(--pjax-progress-bar-color);
+      visibility: hidden;
+      opacity: 0;
+      z-index: $z-index-8;
+      transition-t("width", "0", "0.1", "linear");
+
+
+      &.show {
+        opacity: 1;
+        visibility: visible;
+      }
+    }
+
+
+    .pjax-progress-icon {
+      position: absolute;
+      top: 0;
+      right: 0;
+      z-index: $z-index-8;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 7px 6px 0 0;
+      visibility: hidden;
+      font-size: 1.1rem;
+      color: var(--default-text-color);
+
+      +keep-tablet() {
+        padding: 6px 5px 0 0;
+        font-size: 1rem;
+      }
+
+      &.show {
+        visibility: visible;
+      }
+    }
+
+  }
+
+  if (hexo-config('style.scroll.progress_bar.enable') == true) {
+
+    .scroll-progress-bar {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 0;
+      height: $scroll-progress-bar-height;
+      visibility: hidden;
+      z-index: $z-index-7;
+      background: var(--primary-color);
+      transition-t("width", "0", "0.1", "linear");
+
+      &.hide {
+        display: none !important;
+      }
+    }
+
+  }
+}
 
 <main class="page-container">
 
@@ -166,6 +232,37 @@
                 
                     <div class="home-content-container fade-in-down-animation">
     <ul class="home-article-list">
+        
+            <li class="home-article-item">
+
+                
+
+                <h3 class="home-article-title">
+                    <a href="/2022/09/15/%E5%89%8D%E7%AB%AF%E5%88%86%E4%BA%AB-2022-09-15/">
+                        前端分享-2022-09-15
+                    </a>
+                </h3>
+
+                <div class="home-article-content markdown-body">
+                    
+                        <h2 id="node版本管理工具"><a href="#node版本管理工具" class="headerlink" title="node版本管理工具"></a>node版本管理工具</h2><p><code>nvm</code> 是 Node.js 的版本管理工具，可以创建不同版本 Node 的隔离环境，从而避免不同版本包之间的干扰<br><code>mac</code>环境推荐使用<code>n</code></p>
+<h2 id="图片裁剪"><a href="#图片裁剪" class="headerlink" title="图片裁剪"></a>图片裁剪</h2><p><a href="/html/image-cropper">地址</a></p>
+<h2 id="js大数字问题"><a href="#js大数字问题" class="headerlink" title="js大数字问题"></a>js大数字问题</h2><p>超出 2 的 53 次方之后，一个数就不精确了</p>
+<figure class="highlight js"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line"><span class="built_in">Number</span>.MAX_SAFE_INTEGER === <span class="number">9007199254740991</span></span><br><span class="line"></span><br><span class="line"><span class="function"><span class="title">handleResData</span>(<span class="params">str</span>)</span>&#123;</span><br><span class="line">    str = str.replace(<span class="regexp">/[:]([0-9]&#123;18,&#125;)[,]?/g</span>,<span class="string">`:&quot;$1&quot;,`</span>);</span><br><span class="line">    <span class="keyword">return</span> <span class="built_in">JSON</span>.parse(str)</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+                    
+                </div>
+
+                <div class="home-article-meta-info-container">
+    <div class="home-article-meta-info">
+        <span><i class="fas fa-history"></i>&nbsp;<span class="home-article-date" data-date="Thu Sep 15 2022 15:06:48 GMT+0800">2022-09-15</span></span>
+        
+        
+    </div>
+
+    <a href="/2022/09/15/%E5%89%8D%E7%AB%AF%E5%88%86%E4%BA%AB-2022-09-15/">Read more&nbsp;<i class="fas fa-angle-right"></i></a>
+</div>
+
+            </li>
         
             <li class="home-article-item">
 
@@ -625,64 +722,6 @@
     </div>
 
     <a href="/2022/01/20/%E5%89%8D%E7%AB%AF-question/">Read more&nbsp;<i class="fas fa-angle-right"></i></a>
-</div>
-
-            </li>
-        
-            <li class="home-article-item">
-
-                
-
-                <h3 class="home-article-title">
-                    <a href="/2022/01/19/js%E4%BA%8B%E4%BB%B6%E6%A8%A1%E5%9E%8B/">
-                        js事件模型
-                    </a>
-                </h3>
-
-                <div class="home-article-content markdown-body">
-                    
-                        <h4 id="DOM0级事件模型"><a href="#DOM0级事件模型" class="headerlink" title="DOM0级事件模型"></a>DOM0级事件模型</h4><p>  DOM0级事件模型是早期事件模型，实现代码如下：</p>
-<figure class="highlight html"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line"><span class="tag">&lt;<span class="name">button</span> <span class="attr">id</span>=<span class="string">&quot;btn&quot;</span>&gt;</span><span class="tag">&lt;/<span class="name">button</span>&gt;</span></span><br><span class="line"><span class="tag">&lt;<span class="name">script</span> <span class="attr">type</span>=<span class="string">&quot;text/javascript&quot;</span>&gt;</span><span class="javascript"></span></span><br><span class="line"><span class="javascript">    <span class="built_in">document</span>.getElementById(<span class="string">&#x27;btn&#x27;</span>).onclick = <span class="function"><span class="keyword">function</span>(<span class="params"></span>)</span>&#123;&#125;</span></span><br><span class="line"><span class="javascript"></span><span class="tag">&lt;/<span class="name">script</span>&gt;</span></span><br></pre></td></tr></table></figure>
-<p><strong>特点：</strong></p>
-<ul>
-<li><em>直接在<code>DOM</code> 对象上注册事件</em></li>
-<li><em>注册多个时后面的事件<mark>会覆盖之前的</mark></em></li>
-<li><em>所有浏览器都兼容</em></li>
-<li><em>清除事件时直接赋值null</em></li>
-</ul>
-<hr/>
-
-<h4 id="DOM2级事件模型"><a href="#DOM2级事件模型" class="headerlink" title="DOM2级事件模型"></a>DOM2级事件模型</h4><h5 id="标准事件模型"><a href="#标准事件模型" class="headerlink" title="标准事件模型"></a>标准事件模型</h5><h6 id="事件传播过程"><a href="#事件传播过程" class="headerlink" title="事件传播过程"></a>事件传播过程</h6><pre><code>1. 事件捕获：事件由`document`一直向下捕捉到目标元素
-2. 事件执行：目标对象的事件处理程序执行
-3. 事件冒泡：事件从目标元素上升到`document`</code></pre><p>  所有时间类型都会经历第一阶段，有的事件不会经历第三阶段（submit），一个 <code>DOM</code> 对象可以注册多个相同类型的事件，不会发生覆盖。</p>
-<h6 id="事件注册"><a href="#事件注册" class="headerlink" title="事件注册"></a>事件注册</h6><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">[object].addEventListener(&#x27;事件名称&#x27;，方法名（函数），事件模型（true/false）)</span><br></pre></td></tr></table></figure>
-
-<h6 id="解除事件"><a href="#解除事件" class="headerlink" title="解除事件"></a>解除事件</h6><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">[object].removeEventListener(&#x27;事件名称&#x27;，方法名（函数），事件模型（true/false）)</span><br></pre></td></tr></table></figure>
-
-<p>true/false决定在那个阶段调用函数<br>true: 捕获<br>false: 冒泡</p>
-<h6 id="事件对象"><a href="#事件对象" class="headerlink" title="事件对象"></a>事件对象</h6><ul>
-<li>停止传播：event.stopPropagation()</li>
-<li>阻止默认动作：event.preventDefault()</li>
-</ul>
-<h6 id="示例"><a href="#示例" class="headerlink" title="示例"></a>示例</h6><ul>
-<li>给一个元素添加两个事件，捕获阶段的事件会先执行，但两个时间戳相同。</li>
-</ul>
-<figure class="highlight js"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">var</span> btn = <span class="built_in">document</span>.getElementById(<span class="string">&#x27;btn__submit&#x27;</span>)</span><br><span class="line">btn.addEventListener(<span class="string">&#x27;click&#x27;</span>, <span class="function"><span class="keyword">function</span>(<span class="params">params</span>) </span>&#123;</span><br><span class="line">    <span class="built_in">console</span>.log(<span class="string">&#x27;in bubble&#x27;</span>, <span class="keyword">new</span> <span class="built_in">Date</span>().getTime())</span><br><span class="line">&#125;, <span class="literal">false</span>)</span><br><span class="line">btn.addEventListener(<span class="string">&#x27;click&#x27;</span>, <span class="function"><span class="keyword">function</span>(<span class="params">params</span>) </span>&#123;</span><br><span class="line">    <span class="built_in">console</span>.log(<span class="string">&#x27;in capture&#x27;</span>, <span class="keyword">new</span> <span class="built_in">Date</span>().getTime())</span><br><span class="line">&#125;, <span class="literal">true</span>)</span><br></pre></td></tr></table></figure>
-<ul>
-<li>绑定多个事件，并阻止冒泡<figure class="highlight js"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br></pre></td><td class="code"><pre><span class="line">btn.addEventListener(<span class="string">&#x27;click&#x27;</span>,<span class="function"><span class="keyword">function</span>(<span class="params">params</span>) </span>&#123;</span><br><span class="line">    params.stopPropagation()</span><br><span class="line">    <span class="built_in">console</span>.log(<span class="number">1</span>)</span><br><span class="line">&#125;,<span class="literal">false</span>)</span><br><span class="line">btn.addEventListener(<span class="string">&#x27;click&#x27;</span>,<span class="function"><span class="keyword">function</span>(<span class="params">params</span>) </span>&#123;</span><br><span class="line">    <span class="built_in">console</span>.log(<span class="number">2</span>)</span><br><span class="line">&#125;,<span class="literal">true</span>)</span><br><span class="line">btn.addEventListener(<span class="string">&#x27;click&#x27;</span>,<span class="function"><span class="keyword">function</span>(<span class="params">params</span>) </span>&#123;</span><br><span class="line">    <span class="built_in">console</span>.log(<span class="number">3</span>)</span><br><span class="line">&#125;,<span class="literal">true</span>)</span><br></pre></td></tr></table></figure>
-在冒泡阶段阻止冒泡，在捕获阶段的绑定事件会先执行，三个事件都会触发<br>在捕获阶段阻止冒泡，第一个事件不再触发，后两个触发。</li>
-</ul>
-                    
-                </div>
-
-                <div class="home-article-meta-info-container">
-    <div class="home-article-meta-info">
-        <span><i class="fas fa-history"></i>&nbsp;<span class="home-article-date" data-date="Wed Jan 19 2022 15:07:06 GMT+0800">2022-01-19</span></span>
-        
-        
-    </div>
-
-    <a href="/2022/01/19/js%E4%BA%8B%E4%BB%B6%E6%A8%A1%E5%9E%8B/">Read more&nbsp;<i class="fas fa-angle-right"></i></a>
 </div>
 
             </li>

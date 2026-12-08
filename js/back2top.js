@@ -6,41 +6,29 @@ KEEP.initBack2Top = () => {
 
     back2BottomButton_dom: document.querySelector('.tool-scroll-to-bottom'),
 
+    // 回到顶部：用原生平滑滚动，避免旧 setInterval 在 top 无法精确到 0 时一直把页面往回拉
     back2top() {
-      const scrollTopTimer = setInterval(function () {
-        let top = document.body.scrollTop || document.documentElement.scrollTop;
-        let speed = top / 2;
-        if (document.body.scrollTop !== 0) {
-          document.body.scrollTop -= speed;
-        } else {
-          document.documentElement.scrollTop -= speed;
-        }
-        if (top === 0) {
-          clearInterval(scrollTopTimer);
-        }
-      }, 50);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
     },
 
+    // 滚到底部
     back2Bottom() {
-      let scrollHeight = document.body.scrollHeight || document.documentElement.scrollHeight;
-      let scrollTop = document.body.scrollTop || document.documentElement.scrollTop;
-      const scrollBottomTimer = setInterval(function () {
-        if (!scrollTop) scrollTop = 10;
-        scrollTop = Math.floor(scrollTop + scrollTop / 2);
-        window.scrollTo(0, scrollTop);
-        if (scrollTop >= scrollHeight) {
-          clearInterval(scrollBottomTimer);
-        }
-      }, 50);
+      const scrollHeight = Math.max(
+        document.body.scrollHeight || 0,
+        document.documentElement.scrollHeight || 0
+      );
+      window.scrollTo({ top: scrollHeight, behavior: 'smooth' });
     },
 
     initBack2Top() {
+      if (!this.back2TopButton_dom) return;
       this.back2TopButton_dom.addEventListener('click', () => {
         this.back2top();
       });
     },
 
     initBack2Bottom() {
+      if (!this.back2BottomButton_dom) return;
       this.back2BottomButton_dom.addEventListener('click', () => {
         this.back2Bottom();
       });

@@ -153,8 +153,8 @@ body{
     <span class="spec">一寸 <b>25 × 35 mm</b></span>
     <span class="spec">二寸 <b>35 × 49 mm</b></span>
     <span class="spec">分辨率 <b>300 DPI</b></span>
-    <span class="spec">6寸相纸 <b>152 × 102 mm</b></span>
-    <span class="spec">3寸相纸 <b>89 × 64 mm</b></span>
+    <span class="spec">6寸相纸 <b>148 × 100 mm</b></span>
+    <span class="spec">3寸相纸 <b>86 × 102 mm</b></span>
   </div>
 
   <div class="container">
@@ -185,7 +185,7 @@ body{
           </div>
           <div class="segmented" role="radiogroup" aria-label="相纸尺寸">
             <input type="radio" name="paper" id="paper6" value="6" checked><label for="paper6">6寸 · <span data-count="6">8</span>张</label>
-            <input type="radio" name="paper" id="paper3" value="3"><label for="paper3">3寸 · <span data-count="3">3</span>张</label>
+            <input type="radio" name="paper" id="paper3" value="3"><label for="paper3">3寸 · <span data-count="3">6</span>张</label>
           </div>
         </div>
         <button class="btn" id="downloadBtn" disabled>
@@ -213,12 +213,15 @@ const PHOTOS = {
 };
 
 /**
- * 相纸配置（均为横向）：宽高 mm，以及每种照片的列数、行数
- * 照片在相纸内按行列均匀分布，四周和照片间留白相等
+ * 相纸配置：宽高 mm，以及每种照片的列数、行数
+ * 尺寸按小米照片打印机 1S 官方规格：6寸横向 148×100、3寸背胶竖向 86×102
+ * marginMm：可打印安全边距（米家 3 寸非满版铺满，需留白避免裁切）
+ * 照片在可用区域内按行列均匀分布，四周和照片间留白相等
  */
 const PAPERS = {
-  '6': { name: '6寸', w: 152, h: 102, layout: { '1': { cols: 4, rows: 2 }, '2': { cols: 4, rows: 1 } } },
-  '3': { name: '3寸', w: 89, h: 64, layout: { '1': { cols: 3, rows: 1 }, '2': { cols: 2, rows: 1 } } }
+  '6': { name: '6寸', w: 148, h: 100, marginMm: 2, layout: { '1': { cols: 4, rows: 2 }, '2': { cols: 4, rows: 1 } } },
+  // 米家预览为竖图；若按横向 102×86 出图，会上下留白且右侧被裁
+  '3': { name: '3寸', w: 86, h: 102, marginMm: 3, layout: { '1': { cols: 3, rows: 2 }, '2': { cols: 2, rows: 1 } } }
 };
 
 // mm 转像素
@@ -340,7 +343,7 @@ uploadBox.addEventListener('drop', (e)=>{
 });
 
 /**
- * 生成排版：照片在横向相纸中水平、垂直均匀分布，并绘制虚线裁切框
+ * 生成排版：在可打印区域内水平、垂直均匀分布，并绘制虚线裁切框
  */
 function makeLayout(){
   resetLayoutCanvas();
@@ -349,11 +352,22 @@ function makeLayout(){
   const { cols, rows } = paper.layout[currentPhotoKey()];
   const photoW = previewCanvas.width;
   const photoH = previewCanvas.height;
-  const W = layoutCanvas.width;
-  const H = layoutCanvas.height;
-  // 均分剩余空间作为边距/间距
-  const gapX = (W - cols * photoW) / (cols + 1);
-  const gapY = (H - rows * photoH) / (rows + 1);
+  // 扣除安全边距后的可排版区域（避免米家预览裁掉边缘）
+  const inset = mm2px(paper.marginMm || 0);
+  const areaX = inset;
+  const areaY = inset;
+  const areaW = layoutCanvas.width - inset * 2;
+  const areaH = layoutCanvas.height - inset * 2;
+  // 均分剩余空间作为照片间距与内边距
+  const gapX = (areaW - cols * photoW) / (cols + 1);
+  const gapY = (areaH - rows * photoH) / (rows + 1);
+
+  // 排版空间不足时给出提示，避免静默画出超出画布的内容
+  if(gapX < 0 || gapY < 0){
+    document.getElementById('paperTip').textContent =
+      `*当前${paper.name}可打印区域排不下 ${cols}×${rows} 张，请检查尺寸配置`;
+    return;
+  }
 
   layoutCtx.strokeStyle = '#bbbbbb';
   layoutCtx.lineWidth = 2;
@@ -361,8 +375,8 @@ function makeLayout(){
 
   for(let r = 0; r < rows; r++){
     for(let c = 0; c < cols; c++){
-      const px = Math.round(gapX + c * (photoW + gapX));
-      const py = Math.round(gapY + r * (photoH + gapY));
+      const px = Math.round(areaX + gapX + c * (photoW + gapX));
+      const py = Math.round(areaY + gapY + r * (photoH + gapY));
       layoutCtx.drawImage(previewCanvas, px, py, photoW, photoH);
       // 裁切参考线
       layoutCtx.strokeRect(px - 1, py - 1, photoW + 2, photoH + 2);

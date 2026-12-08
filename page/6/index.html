@@ -29,14 +29,80 @@
 
 
 <body>
-<div class="progress-bar-container">
-    
-        <span class="scroll-progress-bar"></span>
-    
+.progress-bar-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: $z-index-9;
 
-    
-</div>
+  if (hexo-config('pjax.enable') == true) {
 
+    .pjax-progress-bar {
+      position: absolute;
+      top: 0;
+      left: 0;
+      height: 2px;
+      width: 0;
+      background: var(--pjax-progress-bar-color);
+      visibility: hidden;
+      opacity: 0;
+      z-index: $z-index-8;
+      transition-t("width", "0", "0.1", "linear");
+
+
+      &.show {
+        opacity: 1;
+        visibility: visible;
+      }
+    }
+
+
+    .pjax-progress-icon {
+      position: absolute;
+      top: 0;
+      right: 0;
+      z-index: $z-index-8;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 7px 6px 0 0;
+      visibility: hidden;
+      font-size: 1.1rem;
+      color: var(--default-text-color);
+
+      +keep-tablet() {
+        padding: 6px 5px 0 0;
+        font-size: 1rem;
+      }
+
+      &.show {
+        visibility: visible;
+      }
+    }
+
+  }
+
+  if (hexo-config('style.scroll.progress_bar.enable') == true) {
+
+    .scroll-progress-bar {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 0;
+      height: $scroll-progress-bar-height;
+      visibility: hidden;
+      z-index: $z-index-7;
+      background: var(--primary-color);
+      transition-t("width", "0", "0.1", "linear");
+
+      &.hide {
+        display: none !important;
+      }
+    }
+
+  }
+}
 
 <main class="page-container">
 
@@ -166,6 +232,134 @@
                 
                     <div class="home-content-container fade-in-down-animation">
     <ul class="home-article-list">
+        
+            <li class="home-article-item">
+
+                
+
+                <h3 class="home-article-title">
+                    <a href="/2020/10/28/git-%E6%89%8B%E5%86%8C/">
+                        git 手册
+                    </a>
+                </h3>
+
+                <div class="home-article-content markdown-body">
+                    
+                        <h3 id="git操作"><a href="#git操作" class="headerlink" title="git操作"></a>git操作</h3><hr>
+<h5 id="分支操作"><a href="#分支操作" class="headerlink" title="分支操作"></a>分支操作</h5><table>
+<thead>
+<tr>
+<th align="left">操作</th>
+<th align="left">命令</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left">新建本地新分支</td>
+<td align="left"><code>git branch branch</code></td>
+</tr>
+<tr>
+<td align="left">新建并切换到本地新分支</td>
+<td align="left"><code>git checkout -b branch</code></td>
+</tr>
+<tr>
+<td align="left">新建远程分支</td>
+<td align="left"><code>git push origin branch:remoteBranch</code></td>
+</tr>
+<tr>
+<td align="left">删除本地分支</td>
+<td align="left"><code>git branch -d dev</code></td>
+</tr>
+<tr>
+<td align="left">删除远程分支</td>
+<td align="left"><code>git push origin :remoteBranch</code></td>
+</tr>
+<tr>
+<td align="left">设置本地追踪远程分支</td>
+<td align="left"><code>git branch --set-upstream-to=origin/remoteBranch localBranch</code></td>
+</tr>
+<tr>
+<td align="left">直接将远程分支拉取并在本地建立关联分支</td>
+<td align="left"><code>git checkout -b localBranch origin/remoteBranch</code>    <br><code>or</code><br><code>git fetch origin master:test</code></td>
+</tr>
+</tbody></table>
+<h5 id="强制操作"><a href="#强制操作" class="headerlink" title="强制操作"></a>强制操作</h5><table>
+<thead>
+<tr>
+<th align="left">操作</th>
+<th align="left">命令</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left">强制覆盖本地修改</td>
+<td align="left"><code>git fetch --all</code><br><code>git reset --hard origin/master</code><br><code>git pull</code></td>
+</tr>
+<tr>
+<td align="left">强制上传</td>
+<td align="left"><code>git push -f origin remoteBranch</code></td>
+</tr>
+</tbody></table>
+<h5 id="版本管理"><a href="#版本管理" class="headerlink" title="版本管理"></a>版本管理</h5><table>
+<thead>
+<tr>
+<th align="left">操作</th>
+<th align="left">命令</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left">查看本地分支与远程关联情况</td>
+<td align="left"><code>git branch -vv</code></td>
+</tr>
+<tr>
+<td align="left">查看本地仓库状态</td>
+<td align="left"><code>git status</code></td>
+</tr>
+<tr>
+<td align="left">查看本地操作</td>
+<td align="left"><code>git reflog</code></td>
+</tr>
+<tr>
+<td align="left">比较本地与远程</td>
+<td align="left"><code>git log -p master  ..origin/master</code></td>
+</tr>
+<tr>
+<td align="left">查看某个提交</td>
+<td align="left"><code>git show commitID</code></td>
+</tr>
+<tr>
+<td align="left">修改主机地址</td>
+<td align="left"><code>git remote set-url origin ssh.aaaa.git</code><br><code>or</code><br><code>git remote rm origin</code><br><code>git remote add origin [url]</code></td>
+</tr>
+<tr>
+<td align="left">版本回退</td>
+<td align="left"><code>git reset --hard commitID</code></td>
+</tr>
+<tr>
+<td align="left">版本回滚</td>
+<td align="left"><code>git revert HEAD</code></td>
+</tr>
+<tr>
+<td align="left">将指定的提交（commit）应用于其他分支</td>
+<td align="left"><code>git cherry-pick commitID</code>//分支名</td>
+</tr>
+<tr>
+<td align="left">Cherry pick 支持一次转移多个提交</td>
+<td align="left"><code>git cherry-pick A^..B</code>//包含A和B</td>
+</tr>
+</tbody></table>
+                    
+                </div>
+
+                <div class="home-article-meta-info-container">
+    <div class="home-article-meta-info">
+        <span><i class="fas fa-history"></i>&nbsp;<span class="home-article-date" data-date="Wed Oct 28 2020 15:34:41 GMT+0800">2020-10-28</span></span>
+        
+        
+    </div>
+
+    <a href="/2020/10/28/git-%E6%89%8B%E5%86%8C/">Read more&nbsp;<i class="fas fa-angle-right"></i></a>
+</div>
+
+            </li>
         
             <li class="home-article-item">
 

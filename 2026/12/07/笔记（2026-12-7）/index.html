@@ -1,0 +1,1192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+    <meta name="keywords" content="Hexo Theme Keep">
+    <meta name="description" content="前端开发 javascript css html 样式">
+    <meta name="author" content="chenshanshu">
+    
+    <title>
+        
+            笔记（2026/12/7） |
+        
+        Chenss&#39;s Blog
+    </title>
+    
+<link rel="stylesheet" href="/css/style.css">
+
+    <link rel="shortcut icon" href="/images/logo.svg">
+    
+<link rel="stylesheet" href="/css/font-awesome.min.css">
+
+    <script id="hexo-configurations">
+    let KEEP = window.KEEP || {};
+    KEEP.hexo_config = {"hostname":"chenshanshu.github.io","root":"/","language":"en","path":"search.xml"};
+    KEEP.theme_config = {"toc":{"enable":true,"number":true,"expand_all":true,"init_open":true},"style":{"primary_color":"#0066CC","avatar":"/images/header.png","favicon":"/images/logo.svg","article_img_align":"left","left_side_width":"260px","content_max_width":"920px","hover":{"shadow":true,"scale":true},"first_screen":{"enable":true,"background_img":"/images/bg.svg","description":"Keep writing and Keep loving."},"scroll":{"progress_bar":{"enable":true},"percent":{"enable":false}}},"local_search":{"enable":true,"preload":true},"code_copy":{"enable":true,"style":"default"},"pjax":{"enable":false},"lazyload":{"enable":true},"version":"3.4.5"};
+    KEEP.language_ago = {"second":"%s seconds ago","minute":"%s minutes ago","hour":"%s hours ago","day":"%s days ago","week":"%s weeks ago","month":"%s months ago","year":"%s years ago"};
+  </script>
+<meta name="generator" content="Hexo 6.0.0"><link rel="alternate" href="/atom.xml" title="MyBlog" type="application/atom+xml">
+</head>
+
+
+<body>
+.progress-bar-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: $z-index-9;
+
+  if (hexo-config('pjax.enable') == true) {
+
+    .pjax-progress-bar {
+      position: absolute;
+      top: 0;
+      left: 0;
+      height: 2px;
+      width: 0;
+      background: var(--pjax-progress-bar-color);
+      visibility: hidden;
+      opacity: 0;
+      z-index: $z-index-8;
+      transition-t("width", "0", "0.1", "linear");
+
+
+      &.show {
+        opacity: 1;
+        visibility: visible;
+      }
+    }
+
+
+    .pjax-progress-icon {
+      position: absolute;
+      top: 0;
+      right: 0;
+      z-index: $z-index-8;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 7px 6px 0 0;
+      visibility: hidden;
+      font-size: 1.1rem;
+      color: var(--default-text-color);
+
+      +keep-tablet() {
+        padding: 6px 5px 0 0;
+        font-size: 1rem;
+      }
+
+      &.show {
+        visibility: visible;
+      }
+    }
+
+  }
+
+  if (hexo-config('style.scroll.progress_bar.enable') == true) {
+
+    .scroll-progress-bar {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 0;
+      height: $scroll-progress-bar-height;
+      visibility: hidden;
+      z-index: $z-index-7;
+      background: var(--primary-color);
+      transition-t("width", "0", "0.1", "linear");
+
+      &.hide {
+        display: none !important;
+      }
+    }
+
+  }
+}
+
+<main class="page-container">
+
+    
+
+    <div class="page-main-content">
+
+        <div class="page-main-content-top">
+            <header class="header-wrapper">
+
+    <div class="header-content">
+        <div class="left">
+            
+                <a class="logo-image" href="/">
+                    <img src="/images/header.png">
+                </a>
+            
+            <a class="logo-title" href="/">
+                Chenss&#39;s Blog
+            </a>
+        </div>
+
+        <div class="right">
+            <div class="pc">
+                <ul class="menu-list">
+                    
+                        <li class="menu-item">
+                            <a class=""
+                               href="/"
+                            >
+                                HOME
+                            </a>
+                        </li>
+                    
+                        <li class="menu-item">
+                            <a class=""
+                               href="/archives"
+                            >
+                                ARCHIVES
+                            </a>
+                        </li>
+                    
+                        <li class="menu-item">
+                            <a class=""
+                               href="/categories"
+                            >
+                                CATEGORIES
+                            </a>
+                        </li>
+                    
+                        <li class="menu-item">
+                            <a class=""
+                               href="/tags"
+                            >
+                                TAGS
+                            </a>
+                        </li>
+                    
+                        <li class="menu-item">
+                            <a class=""
+                               href="/html"
+                            >
+                                HTML
+                            </a>
+                        </li>
+                    
+                    
+                        <li class="menu-item search search-popup-trigger">
+                            <i class="fas fa-search"></i>
+                        </li>
+                    
+                </ul>
+            </div>
+            <div class="mobile">
+                
+                    <div class="icon-item search search-popup-trigger"><i class="fas fa-search"></i></div>
+                
+                <div class="icon-item menu-bar">
+                    <div class="menu-bar-middle"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="header-drawer">
+        <ul class="drawer-menu-list">
+            
+                <li class="drawer-menu-item flex-center">
+                    <a class=""
+                       href="/">HOME</a>
+                </li>
+            
+                <li class="drawer-menu-item flex-center">
+                    <a class=""
+                       href="/archives">ARCHIVES</a>
+                </li>
+            
+                <li class="drawer-menu-item flex-center">
+                    <a class=""
+                       href="/categories">CATEGORIES</a>
+                </li>
+            
+                <li class="drawer-menu-item flex-center">
+                    <a class=""
+                       href="/tags">TAGS</a>
+                </li>
+            
+                <li class="drawer-menu-item flex-center">
+                    <a class=""
+                       href="/html">HTML</a>
+                </li>
+            
+        </ul>
+    </div>
+
+    <div class="window-mask"></div>
+
+</header>
+
+
+        </div>
+
+        <div class="page-main-content-middle">
+
+            <div class="main-content">
+
+                
+                    <div class="fade-in-down-animation">
+    <div class="article-content-container">
+
+        <div class="article-title">
+            <span class="title-hover-animation">笔记（2026/12/7）</span>
+        </div>
+
+        
+            <div class="article-header">
+                <div class="avatar">
+                    <img src="/images/header.png">
+                </div>
+                <div class="info">
+                    <div class="author">
+                        <span class="name">chenshanshu</span>
+                        
+                            <span class="author-label">Lv4</span>
+                        
+                    </div>
+                    <div class="meta-info">
+                        <div class="article-meta-info">
+    <span class="article-date article-meta-item">
+        <i class="fas fa-edit"></i>&nbsp;
+        <span class="pc">2026-12-07 09:42:14</span>
+        <span class="mobile">2026-12-07 09:42</span>
+    </span>
+    
+    
+        <span class="article-tags article-meta-item">
+            <i class="fas fa-tags"></i>&nbsp;
+            <ul>
+                
+                    <li>
+                        <a href="/tags/%E7%99%BB%E5%BD%95/">登录</a>&nbsp;
+                    </li>
+                
+                    <li>
+                        | <a href="/tags/PC/">PC</a>&nbsp;
+                    </li>
+                
+                    <li>
+                        | <a href="/tags/%E6%94%AF%E4%BB%98/">支付</a>&nbsp;
+                    </li>
+                
+                    <li>
+                        | <a href="/tags/VIP/">VIP</a>&nbsp;
+                    </li>
+                
+                    <li>
+                        | <a href="/tags/RBAC/">RBAC</a>&nbsp;
+                    </li>
+                
+                    <li>
+                        | <a href="/tags/%E5%90%8E%E5%8F%B0%E6%9D%83%E9%99%90/">后台权限</a>&nbsp;
+                    </li>
+                
+            </ul>
+        </span>
+    
+
+    
+    
+    
+    
+</div>
+
+                    </div>
+                </div>
+            </div>
+        
+
+        <div class="article-content markdown-body">
+            <h1 id="PC-登录服务端实现（扫码-手机验证码-密码）"><a href="#PC-登录服务端实现（扫码-手机验证码-密码）" class="headerlink" title="PC 登录服务端实现（扫码 / 手机验证码 / 密码）"></a>PC 登录服务端实现（扫码 / 手机验证码 / 密码）</h1><h2 id="登录态-Cookie：怎么写、怎么验"><a href="#登录态-Cookie：怎么写、怎么验" class="headerlink" title="登录态 Cookie：怎么写、怎么验"></a>登录态 Cookie：怎么写、怎么验</h2><p>三类 Cookie：<code>shuidi_user_id</code>、<code>shuidi_uid_token</code>、<code>user_name</code>。</p>
+<h3 id="写入时机与方式"><a href="#写入时机与方式" class="headerlink" title="写入时机与方式"></a>写入时机与方式</h3><p>登录成功后由服务端在响应里 <code>Set-Cookie</code>（<code>$response-&gt;set_cookie</code>），不是前端手写：</p>
+<table>
+<thead>
+<tr>
+<th>字段</th>
+<th>值</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>shuidi_user_id</code></td>
+<td>用户 ID</td>
+<td>身份主体</td>
+</tr>
+<tr>
+<td><code>shuidi_uid_token</code></td>
+<td><code>GlobalFun::sign(user_id)</code> → <code>md5(user_id + signature盐)</code></td>
+<td>防伪造签名</td>
+</tr>
+<tr>
+<td><code>user_name</code></td>
+<td>用户名（扫码路径会 <code>rawurlencode</code>）</td>
+<td>展示用</td>
+</tr>
+</tbody></table>
+<p>共同属性：</p>
+<ul>
+<li><code>path=/</code>，<code>domain=.</code> + 站点配置域名（整站共享）</li>
+<li>过期时间约 <code>99 * 365 * 24 * 3600</code>（长期登录）</li>
+</ul>
+<p>三条登录路径的写入点：</p>
+<ol>
+<li><strong>扫码</strong>：<code>make_sure_login</code> 验签通过 → <code>Shuidi_UserController::login_with_user_id</code> 写 Cookie，并登记设备会话 <code>SingleUserLogin::set_single_user</code></li>
+<li><strong>短信</strong>：<code>to_login_for_phone</code> 验码 / 注册成功后，控制器内直接 <code>set_cookie</code> 写上述三个字段，再 <code>SingleUserLogin::set_single_user_login</code></li>
+<li><strong>密码</strong>：<code>to_login</code> → <code>Shuidi_UserController::login</code> 校验账号密码通过后写 Cookie（随后同样会做设备会话登记）</li>
+</ol>
+<h3 id="后续请求何时校验"><a href="#后续请求何时校验" class="headerlink" title="后续请求何时校验"></a>后续请求何时校验</h3><p><strong>几乎每个 PHP 请求都会走统一鉴权拦截器</strong>，但不是「未登录就一律挡掉」：</p>
+<ol>
+<li>默认拦截器链配置了 <code>ShuidiUserAuth</code>（<code>interceptor.php</code> 的 <code>default</code>），静态资源等少数控制器在 exception 里跳过</li>
+<li>拦截器每次请求读取 Cookie（小程序还可走 <code>Authorization: user_id|token</code>）</li>
+<li>校验规则：<code>GlobalFun::sign(shuidi_user_id) === shuidi_uid_token</code><ul>
+<li><strong>通过</strong>：<code>$request-&gt;set_uid(user_id)</code>，并填充用户名、VIP、手机号等 request 属性；顺带做<strong>同端登录互踢</strong>、冻结账号处理</li>
+<li><strong>有 user_id 但 token 对不上</strong>：<code>logout_user</code> 清登录态</li>
+<li><strong>没有 Cookie</strong>：不强制失败，<code>get_uid()</code> 为空，继续进业务</li>
+</ul>
+</li>
+<li><strong>是否要求必须已登录</strong>：由各业务自己判断  <ul>
+<li>常见写法：<code>$request-&gt;get_uid()</code> 为空则 <code>redirect(&#39;/pcuser-tologin&#39;)</code> 或返回错误  </li>
+<li>拦截器只负责「认出你是谁」，不负责「没登录就不能访问所有页面」</li>
+</ul>
+</li>
+</ol>
+<p>一句话：Cookie 登录成功时写入；之后请求默认经 <code>ShuidiUserAuth</code> 验签并注入 uid；强制登录在具体业务里做。</p>
+<hr>
+<h2 id="一、扫码登录（小程序扫码同步-PC）"><a href="#一、扫码登录（小程序扫码同步-PC）" class="headerlink" title="一、扫码登录（小程序扫码同步 PC）"></a>一、扫码登录（小程序扫码同步 PC）</h2><p>整体是 <strong>longpoll 推送 + PC 落 Cookie</strong>，不是微信开放平台扫码。</p>
+<h3 id="1-申请-longpoll-token"><a href="#1-申请-longpoll-token" class="headerlink" title="1. 申请 longpoll token"></a>1. 申请 longpoll token</h3><ul>
+<li>接口：<code>GET /?action=get_longpoll_token</code></li>
+<li>控制器：<code>Shuidi_IndexController::get_longpoll_token</code></li>
+<li>实现：调用 <code>GlobalFun::golongpoll_token()</code>，请求独立 longpoll 服务（配置 <code>golongpoll</code>，如 <code>http://10.8.8.149:8080/get_token_new</code>），返回 <code>&#123; status, data: token &#125;</code>。</li>
+</ul>
+<h3 id="2-生成小程序登录二维码"><a href="#2-生成小程序登录二维码" class="headerlink" title="2. 生成小程序登录二维码"></a>2. 生成小程序登录二维码</h3><ul>
+<li>接口：<code>GET /?action=make_mini_abtest_qrcode&amp;...&amp;token=xxx&amp;show_login=1</code></li>
+<li>控制器：<code>Shuidi_IndexController::make_mini_abtest_qrcode</code></li>
+<li>实现要点：<ul>
+<li>按 <code>location</code> 拼小程序落地 URL（<code>get_mini_url_by_location</code>）</li>
+<li><code>digest</code> 段携带：<code>pay_type|||guid|||position|||digest|||show_login|||version_a|||group</code> 等业务参数</li>
+<li>再拼 query：<code>token</code>、<code>from</code>、<code>flow_source</code>、已登录用户的 <code>phone</code> 等</li>
+<li>用 <code>QRcode</code> 生成 PNG，叠加 logo 后直接输出图片流</li>
+</ul>
+</li>
+</ul>
+<h3 id="3-小程序侧确认后推送-PC"><a href="#3-小程序侧确认后推送-PC" class="headerlink" title="3. 小程序侧确认后推送 PC"></a>3. 小程序侧确认后推送 PC</h3><p>小程序扫码后会把二维码里的 <strong>PC 会话 token</strong> 存成 <code>scanData.token</code>，登录成功再调：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><span class="line">GET/POST /?action=mini_sync_pc_login</span><br><span class="line">参数（小程序显式传的）：</span><br><span class="line">  - guid = scanData.token   // 就是 PC 生成二维码时的 longpoll token</span><br><span class="line">  - position?               // 可选，如 position_person</span><br><span class="line">用户身份：</span><br><span class="line">  - 不传 user_id</span><br><span class="line">  - 靠小程序请求自带的登录态（Cookie / Authorization）</span><br><span class="line">  - 服务端 $request-&gt;get_uid() 取出当前小程序用户</span><br></pre></td></tr></table></figure>
+
+<p>控制器：<code>Shuidi_IndexController::mini_sync_pc_login</code></p>
+<p>实现：</p>
+<ol>
+<li>校验参数 <code>guid</code> 有值，且小程序侧已登录（<code>get_uid()</code> 有值）</li>
+<li>Redis 写同步 key（约 60s）：<code>get_sync_login_key(guid) = user_id</code>（给轮询兜底用）</li>
+<li><strong>服务端自己组装</strong>推送给 PC 的数据（不是小程序直接传 user_id）：<br><code>&#123; user_id: 当前小程序用户, token: GlobalFun::sign(user_id) &#125;</code></li>
+<li><code>GlobalFun::golongpoll_pub(guid, json)</code> → longpoll 服务 <code>/pub</code>，按 guid 推给正在等的 PC</li>
+<li>特殊 <code>position=position_person</code>：未绑手机且非 VIP 时只做绑定同步，不推 PC 登录</li>
+</ol>
+<h3 id="4-PC-长轮询拿结果"><a href="#4-PC-长轮询拿结果" class="headerlink" title="4. PC 长轮询拿结果"></a>4. PC 长轮询拿结果</h3><ul>
+<li>PC 前端一直在等：<code>GET /longpoll/sub?guid=&lt;刚才那个 token&gt;</code>（直连 longpoll 服务，不经 PHP）</li>
+<li>小程序 <code>golongpoll_pub</code> 之后，这次 longpoll 返回，<code>data</code> 里就是上一步的 <code>&#123;user_id, token&#125;</code></li>
+<li>PC 再调 PHP 落 Cookie：<ul>
+<li><code>GET /?action=make_sure_login</code>（把 longpoll 返回的 data 带上）</li>
+<li><code>Shuidi_IndexController::make_sure_login</code></li>
+<li>校验 <code>GlobalFun::sign(user_id) == token</code></li>
+<li>通过后：<code>login_with_user_id($user_id)</code> 给 <strong>PC 浏览器</strong>写登录 Cookie</li>
+</ul>
+</li>
+</ul>
+<p>串起来就是：小程序只告诉服务端「这场扫码会话 guid 是谁」；服务端用小程序登录态认出 user_id，签名后推给 PC；PC 验签后给自己写 Cookie。</p>
+<h3 id="5-真正落登录态"><a href="#5-真正落登录态" class="headerlink" title="5. 真正落登录态"></a>5. 真正落登录态</h3><p><code>Shuidi_UserController::login_with_user_id</code>：</p>
+<ul>
+<li>查用户信息</li>
+<li>写 Cookie（长期有效）：<code>shuidi_user_id</code> / <code>shuidi_uid_token</code> / <code>user_name</code></li>
+<li><code>SingleUserLogin::set_single_user</code>（登记本机 guid，用于同端互踢）</li>
+<li>返回 <code>uid</code>、<code>signature</code>、<code>shuidi_uid_token</code> 等</li>
+</ul>
+<h3 id="扫码流程简图"><a href="#扫码流程简图" class="headerlink" title="扫码流程简图"></a>扫码流程简图</h3><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line">PC get_longpoll_token</span><br><span class="line">  → make_mini_abtest_qrcode(token)</span><br><span class="line">  → 小程序扫码登录</span><br><span class="line">  → mini_sync_pc_login：Redis + golongpoll_pub</span><br><span class="line">  → PC /longpoll/sub 收到 &#123;user_id, token&#125;</span><br><span class="line">  → make_sure_login 验签并 login_with_user_id</span><br></pre></td></tr></table></figure>
+
+<hr>
+<h2 id="二、手机号验证码登录"><a href="#二、手机号验证码登录" class="headerlink" title="二、手机号验证码登录"></a>二、手机号验证码登录</h2><p>路由：<code>/pcuser-tologin</code> → <code>Shuidi_Pcuser_TologinController</code>。</p>
+<p>短信用途类型：<code>type=3</code>（<code>SendSms::SMS_TYPE_LOGIN</code>，用户登录）。</p>
+<h3 id="1-获取短信验证码"><a href="#1-获取短信验证码" class="headerlink" title="1. 获取短信验证码"></a>1. 获取短信验证码</h3><ul>
+<li>接口：<code>GET /pcuser-tologin?action=get_verification_code</code></li>
+<li>参数：<code>phone</code>、<code>type=3</code>、<code>img_code</code>（滑块答案）、<code>img_code_type=shuidi_pclogin</code></li>
+<li>控制器：<code>get_verification_code</code></li>
+<li>实现：<ol>
+<li><code>type</code> 为登录类时，用 <code>CircleImageCode(guid, img_code_type)-&gt;check_for_user(img_code)</code> 校验滑块；失败返回 <code>status=999</code></li>
+<li>特殊号段/类型校验（注册占用、找回密码等）；登录 type=3 主要做图形校验后发码</li>
+<li><code>SendSms::send_code_to_phone($phone, $type)</code><ul>
+<li>生成 4 位验证码</li>
+<li>走腾讯云等通道发短信</li>
+<li>Redis：<code>sms_code_</code> + <code>md5(phone_code)</code>，TTL 600 秒</li>
+</ul>
+</li>
+</ol>
+</li>
+</ul>
+<h3 id="2-短信登录-自动注册"><a href="#2-短信登录-自动注册" class="headerlink" title="2. 短信登录 / 自动注册"></a>2. 短信登录 / 自动注册</h3><ul>
+<li>接口：<code>POST /pcuser-tologin?action=to_login_for_phone</code>（JSONP：<code>success_callback</code>）</li>
+<li>参数：<code>phone</code>、<code>phone_code</code>、<code>where_from</code></li>
+<li>控制器：<code>to_login_for_phone</code></li>
+<li>实现：<ol>
+<li>校验手机号格式</li>
+<li><code>check_phone_code($phone, $phone_code, 3)</code> → <code>SendSms::check_code_right</code><ul>
+<li>Redis 比对验证码；错误累计次数，超限返回「超过最大错误次数」</li>
+<li>校验成功默认删码</li>
+</ul>
+</li>
+<li><code>Bll_Shuidi_User::get_user_by_phone</code><ul>
+<li><strong>已有用户</strong>：校验冻结 / 注销状态，取 <code>user_id</code></li>
+<li><strong>无用户</strong>：<code>Shuidi_UserController::register_pub</code> 自动注册（随机密码，<code>FROM_SHUIDI_PC_NEW</code>），并记注册来源；可发注册提醒短信</li>
+</ul>
+</li>
+<li>更新最近登录时间；<code>RefererController::login_pc</code> 统计</li>
+<li>写 Cookie（同扫码）：<code>shuidi_user_id</code> / <code>shuidi_uid_token</code> / <code>user_name</code></li>
+<li><code>SingleUserLogin::set_single_user_login</code>（同端互踢登记）；债务 guid 绑定</li>
+<li><code>delete_phone_code</code> 清短信 key</li>
+<li>JSONP 返回 <code>uid</code>、<code>utoken</code>、<code>signature</code>、百科相关标记等</li>
+</ol>
+</li>
+</ul>
+<h3 id="短信登录简图"><a href="#短信登录简图" class="headerlink" title="短信登录简图"></a>短信登录简图</h3><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">滑块通过 → get_verification_code → SendSms 发码入 Redis</span><br><span class="line">  → to_login_for_phone 验短信码</span><br><span class="line">  → 有用户则登录 / 无用户则注册再登录</span><br><span class="line">  → 写 Cookie + JSONP 成功回调</span><br></pre></td></tr></table></figure>
+
+<hr>
+<h2 id="三、手机号-用户名-密码登录"><a href="#三、手机号-用户名-密码登录" class="headerlink" title="三、手机号/用户名 + 密码登录"></a>三、手机号/用户名 + 密码登录</h2><p>路由仍是 <code>/pcuser-tologin</code>，入口 action：<code>to_login</code>。</p>
+<p>前端（<code>PcUser.checkUserLogin</code>）POST/JSONP 参数大致为：<code>user_name</code>（手机号或邮箱）、<code>password</code>（明文）、<code>img_code</code>（滑块）、<code>img_code_type=shuidi_pclogin2</code>。</p>
+<h3 id="1-接口校验流程"><a href="#1-接口校验流程" class="headerlink" title="1. 接口校验流程"></a>1. 接口校验流程</h3><p>控制器：<code>Shuidi_Pcuser_TologinController::to_login</code></p>
+<ol>
+<li><strong>滑块图形校验</strong>：<code>CircleImageCode(guid, img_code_type)-&gt;check_for_user(img_code)</code>；失败返回 <code>status=999</code></li>
+<li>交给 <code>Shuidi_UserController::login($params, $request)</code>：<ol>
+<li><code>Bll_Shuidi_User::isexsit_user(user_name)</code>：不存在 → <code>15001 该用户不存在</code></li>
+<li>查用户：冻结（<code>USER_STATUS_FORBIDDEN</code>）→ <code>15005</code>；已注销 → <code>15005</code></li>
+<li><strong>密码校验</strong>：<code>Bll_Shuidi_User::check_login(user_name, password)</code><ul>
+<li>失败：Redis 记错误次数 <code>md5(user_name+&#39;code&#39;)</code>，1 小时；≥5 次带 <code>need-code</code></li>
+<li>成功：清错误计数，更新 <code>last_logintime</code></li>
+</ul>
+</li>
+<li>写 Cookie（同另外两条路径）：<code>shuidi_user_id</code> / <code>shuidi_uid_token</code> / <code>user_name</code></li>
+</ol>
+</li>
+<li><code>to_login</code> 成功后再做同端互踢登记（<code>set_single_user_login</code>）、百科标记等，JSONP <code>success_callback</code> 返回</li>
+</ol>
+<h3 id="2-库里密码怎么存、怎么验"><a href="#2-库里密码怎么存、怎么验" class="headerlink" title="2. 库里密码怎么存、怎么验"></a>2. 库里密码怎么存、怎么验</h3><p>用户表关键字段：<code>user_no</code>、<code>password</code>、<code>user_name</code> / <code>phone</code> 等。</p>
+<p><strong>不是明文，也不是单纯 md5(密码)</strong>，而是带用户编号的双层 MD5：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">入库 password = md5( md5( user_no + 明文密码 ) )</span><br></pre></td></tr></table></figure>
+
+<ul>
+<li><strong>注册</strong>（<code>register_pub</code>）：先生成 <code>user_no = 日期Ymd + 6 位随机串</code>，再按上式写入 <code>password</code></li>
+<li><strong>登录校验</strong>（<code>check_login</code>）：按用户名取出 <code>user_no</code>、<code>password</code>，用同一公式算一遍，和库里字符串全等比较</li>
+<li><strong>改密 / 找回密码</strong>：同样 <code>md5(md5(user_no + 新明文密码))</code> 后 <code>update_password</code></li>
+</ul>
+<p>注意：</p>
+<ul>
+<li><code>user_no</code> 相当于<strong>每用户固定盐</strong>（不是全局配置盐）；盐和哈希都在用户行里，库泄露仍可用彩虹表/暴力撞（MD5 快）</li>
+<li>前端把<strong>明文密码</strong>直接 POST 到服务端，再在服务端做哈希；传输依赖 HTTPS</li>
+<li>短信自动注册也会生成随机明文密码，再按同一规则入库；用户之后可用「密码登录」或继续短信登录</li>
+</ul>
+<h3 id="密码登录简图"><a href="#密码登录简图" class="headerlink" title="密码登录简图"></a>密码登录简图</h3><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">滑块通过 → to_login</span><br><span class="line">  → 查用户 / 冻结注销</span><br><span class="line">  → md5(md5(user_no + 明文密码)) 与库 password 比较</span><br><span class="line">  → 写 Cookie + JSONP</span><br></pre></td></tr></table></figure>
+
+<hr>
+<h2 id="四、对照表"><a href="#四、对照表" class="headerlink" title="四、对照表"></a>四、对照表</h2><table>
+<thead>
+<tr>
+<th>能力</th>
+<th>关键接口 / 方法</th>
+<th>核心落点</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>拿扫码会话</td>
+<td><code>get_longpoll_token</code></td>
+<td>longpoll <code>/get_token_new</code></td>
+</tr>
+<tr>
+<td>出二维码</td>
+<td><code>make_mini_abtest_qrcode</code></td>
+<td>拼小程序 URL + QRcode PNG</td>
+</tr>
+<tr>
+<td>小程序通知 PC</td>
+<td><code>mini_sync_pc_login</code></td>
+<td>Redis + <code>golongpoll_pub</code></td>
+</tr>
+<tr>
+<td>PC 确认登录</td>
+<td><code>make_sure_login</code></td>
+<td>验签 + <code>login_with_user_id</code></td>
+</tr>
+<tr>
+<td>发短信</td>
+<td><code>get_verification_code</code></td>
+<td>滑块校验 + <code>SendSms</code></td>
+</tr>
+<tr>
+<td>短信登录</td>
+<td><code>to_login_for_phone</code></td>
+<td>验码 → 登录或注册 → Cookie</td>
+</tr>
+<tr>
+<td>密码登录</td>
+<td><code>to_login</code> → <code>login</code> / <code>check_login</code></td>
+<td>滑块 + <code>md5(md5(user_no+pwd))</code> → Cookie</td>
+</tr>
+</tbody></table>
+<p>三种登录最终都依赖 Cookie：<code>shuidi_user_id</code> + <code>shuidi_uid_token=GlobalFun::sign(user_id)</code>。</p>
+<hr>
+<h1 id="PC-VIP-支付弹窗（PayPop）服务端接口"><a href="#PC-VIP-支付弹窗（PayPop）服务端接口" class="headerlink" title="PC VIP 支付弹窗（PayPop）服务端接口"></a>PC VIP 支付弹窗（PayPop）服务端接口</h1><p>前端入口：<code>app-shuidi/view/PayPop.js</code><br>下单 / 轮询封装：<code>app-shuidi/view/shuidi/pay/GeneralPay.js</code><br>服务端主控：<code>app-shuidi/controller/shuidi/pay/Index.php</code><br>统一扫码落地：<code>app-shuidi/controller/shuidi/s360guardian/PaySign.php</code></p>
+<h2 id="一、主流程"><a href="#一、主流程" class="headerlink" title="一、主流程"></a>一、主流程</h2><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line">选套餐 / 选券</span><br><span class="line">  → GET /pay?action=do_pay          建单，拿 order_no + 实付价</span><br><span class="line">  → GET /s360guardian/pay-sign?action=get_pay_qr  出统一扫码图</span><br><span class="line">  → 每秒轮询 GET /pay?action=check_pay_status_by_order</span><br><span class="line">  → payed=1 → 支付成功回调；可选再 GET /webapp/home/user?action=check_vip 刷新会员态</span><br><span class="line">  → 关闭未付弹窗时可打 GET /pay?action=cancel_pay_log（埋点，当前服务端基本空返回）</span><br></pre></td></tr></table></figure>
+
+<p>要点：</p>
+<ol>
+<li><strong>先下单再出码</strong>：二维码只绑定已存在的 <code>order_no</code>，不会在扫码时再建单。</li>
+<li><strong>轮询是前端主动查库</strong>，不是 WebSocket；支付渠道异步回调改订单状态后，下一次 <code>check_pay_status_by_order</code> 才会 <code>payed=1</code>。</li>
+</ol>
+<h2 id="二、下单：do-pay"><a href="#二、下单：do-pay" class="headerlink" title="二、下单：do_pay"></a>二、下单：<code>do_pay</code></h2><table>
+<thead>
+<tr>
+<th>项</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>路径</td>
+<td><code>GET /pay?action=do_pay</code></td>
+</tr>
+<tr>
+<td>类方法</td>
+<td><code>Shuidi\Pay\IndexController::do_pay</code></td>
+</tr>
+<tr>
+<td>前端</td>
+<td><code>GeneralPay.initGeneralPay</code> → PayPop <code>_memberModalGetOrder</code></td>
+</tr>
+</tbody></table>
+<h3 id="关键入参（PC-VIP-常见）"><a href="#关键入参（PC-VIP-常见）" class="headerlink" title="关键入参（PC VIP 常见）"></a>关键入参（PC VIP 常见）</h3><table>
+<thead>
+<tr>
+<th>参数</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>type</code></td>
+<td>套餐支付类型（如 VIP/SVIP 各档 <code>pay_person_*</code>）</td>
+</tr>
+<tr>
+<td><code>pay_type</code></td>
+<td>渠道：<code>weixinpay</code> / <code>alipay_qrcode</code> 等；<strong>必填</strong>，空则 <code>status=2</code></td>
+</tr>
+<tr>
+<td><code>pay_count</code></td>
+<td>份数（团购等用）</td>
+</tr>
+<tr>
+<td><code>assoc_id</code></td>
+<td>关联业务 id；部分类型强制必填</td>
+</tr>
+<tr>
+<td><code>coupon_id</code></td>
+<td>优惠券 id</td>
+</tr>
+<tr>
+<td><code>platform</code></td>
+<td>PC 传 <code>pc</code>（券校验会规范化平台）</td>
+</tr>
+<tr>
+<td><code>form_source</code> / <code>click_params</code></td>
+<td>来源与归因</td>
+</tr>
+<tr>
+<td><code>invoice</code></td>
+<td>是否开发票相关加价</td>
+</tr>
+<tr>
+<td><code>no_need_login</code></td>
+<td>少数场景允许无登录下单</td>
+</tr>
+</tbody></table>
+<h3 id="服务端核心步骤"><a href="#服务端核心步骤" class="headerlink" title="服务端核心步骤"></a>服务端核心步骤</h3><ol>
+<li>用 <code>type</code> 取套餐配置：<code>Bll_Shuidi_UserOrder::get_order_pay_info(...)</code>（含标价、折扣、商户权重等）。</li>
+<li>生成订单号：<code>GlobalFun::get_sn()</code>。</li>
+<li>业务校验（节选）：<ul>
+<li>个人会员续费：有效期超过约 3 年 → <code>status=403</code></li>
+<li>VIP/SVIP 等级购买限制：<code>PersonVip::check_purchase_level_allowed</code> → 失败 <code>status=2</code></li>
+<li>团购人数 10–100、子账号不可买、续费人数不得小于上次等</li>
+</ul>
+</li>
+<li>算价：标价 − 配置折扣 − 优惠券；若当前已是 VIP 升 SVIP，走 <code>make_person_order</code> 做<strong>剩余时长抵扣</strong>（<code>deduction_price</code>）。</li>
+<li>落库：<code>UserOrder::add_order(...)</code>，并写 <code>PayRecord</code> / 券核销等附属数据。</li>
+<li>算展示用 <code>server_time</code>（开通后预计服务时长文案）。</li>
+</ol>
+<h3 id="成功返回（微信-支付宝扫码类）"><a href="#成功返回（微信-支付宝扫码类）" class="headerlink" title="成功返回（微信 / 支付宝扫码类）"></a>成功返回（微信 / 支付宝扫码类）</h3><figure class="highlight json"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br></pre></td><td class="code"><pre><span class="line">&#123;</span><br><span class="line">  <span class="attr">&quot;status&quot;</span>: <span class="number">0</span>,</span><br><span class="line">  <span class="attr">&quot;order_no&quot;</span>: <span class="string">&quot;...&quot;</span>,</span><br><span class="line">  <span class="attr">&quot;price&quot;</span>: <span class="number">99.00</span>,</span><br><span class="line">  <span class="attr">&quot;discount_price&quot;</span>: <span class="number">10.00</span>,</span><br><span class="line">  <span class="attr">&quot;deduction_price&quot;</span>: <span class="number">0</span>,</span><br><span class="line">  <span class="attr">&quot;server_time&quot;</span>: <span class="string">&quot;...&quot;</span>,</span><br><span class="line">  <span class="attr">&quot;vip_level&quot;</span>: <span class="number">0</span></span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+
+<p>常见错误：<code>status=1</code> 未登录；<code>status=2</code> 无效类型 / 业务限制；<code>status=3</code> 缺 <code>assoc_id</code> 等；<code>status=403</code> 长期会员暂不可续。</p>
+<p>PayPop 会把 <code>price</code> / <code>discount_price</code> / <code>deduction_price</code> 同步回选项卡展示（「已优惠」「VIP 折现抵消」）。</p>
+<h2 id="三、优惠券：order-coupon-list"><a href="#三、优惠券：order-coupon-list" class="headerlink" title="三、优惠券：order_coupon_list"></a>三、优惠券：<code>order_coupon_list</code></h2><table>
+<thead>
+<tr>
+<th>项</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>路径</td>
+<td><code>GET /pay?action=order_coupon_list</code></td>
+</tr>
+<tr>
+<td>参数</td>
+<td><code>type</code>（套餐类型）、<code>platform=pc</code></td>
+</tr>
+<tr>
+<td>逻辑</td>
+<td>校验 type 配置 → <code>normalize_platform</code> → <code>get_order_coupon</code> → <code>build_out</code></td>
+</tr>
+<tr>
+<td>返回</td>
+<td><code>&#123; status: 0, list: [...] &#125;</code></td>
+</tr>
+</tbody></table>
+<p>前端在套餐支持券时拉取；选中后把 <code>coupon_id</code> 带进 <code>do_pay</code>，服务端 <code>deal_order_coupon</code> 减价并可能带赠送天数。</p>
+<h2 id="四、二维码：get-pay-qr"><a href="#四、二维码：get-pay-qr" class="headerlink" title="四、二维码：get_pay_qr"></a>四、二维码：<code>get_pay_qr</code></h2><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">GET /s360guardian/pay-sign?action=get_pay_qr</span><br><span class="line">  &amp;order_no=...&amp;type=...&amp;pay_type=shouqianba(可选)</span><br></pre></td></tr></table></figure>
+
+<p><code>PaySign::get_pay_qr</code>：<strong>不直接生成微信/支付宝原生支付码</strong>，而是把落地 URL 打成 PNG：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">&#123;scheme&#125;://&#123;domain&#125;/s360guardian/pay-sign?user_id=...&amp;order_no=...&amp;type=...&amp;pay_type=...</span><br></pre></td></tr></table></figure>
+
+<p>用户用微信或支付宝扫这个码 → 打开落地页 → 按 UA（<code>MicroMessenger</code> / <code>AlipayClient</code>）走对应支付（含收钱吧等）。<br>一张码兼容双端；PayPop 侧只拼 URL。</p>
+<h2 id="五、轮询：check-pay-status-by-order"><a href="#五、轮询：check-pay-status-by-order" class="headerlink" title="五、轮询：check_pay_status_by_order"></a>五、轮询：<code>check_pay_status_by_order</code></h2><table>
+<thead>
+<tr>
+<th>项</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>路径</td>
+<td><code>GET /pay?action=check_pay_status_by_order</code></td>
+</tr>
+<tr>
+<td>参数</td>
+<td><code>order_no</code>，可选 <code>fire</code></td>
+</tr>
+<tr>
+<td>前端</td>
+<td><code>GeneralPay.startCheckLoop</code>，约 <strong>1s</strong> 一次；关弹窗 <code>stopLoop</code></td>
+</tr>
+</tbody></table>
+<p>服务端：</p>
+<ol>
+<li><code>UserOrder::check_order_payed($order_no)</code> 看是否已支付。</li>
+<li>已支付：记 <code>BuyVipLogs</code>、搜索来源 VIP 统计等，返回：</li>
+</ol>
+<figure class="highlight json"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">&#123; <span class="attr">&quot;payed&quot;</span>: <span class="number">1</span>, <span class="attr">&quot;is_vip&quot;</span>: <span class="number">1</span>, <span class="attr">&quot;vip_level&quot;</span>: <span class="number">2</span> &#125;</span><br></pre></td></tr></table></figure>
+
+<ol start="3">
+<li>未支付：<code>&#123; &quot;payed&quot;: 0, &quot;is_vip&quot;: ..., &quot;vip_level&quot;: ... &#125;</code>（<code>is_vip</code>/<code>vip_level</code> 来自当前登录用户态，不代表本单结果）。</li>
+</ol>
+<p>PayPop 还可在每次下一轮前用 <code>onBeforeNextLoop</code> 判断二维码是否过期，过期则停轮询。</p>
+<p>另有 <code>check_pay_status_by_order_v2</code>（含删除单兼容），PayPop 主路径用的是 v1。</p>
+<h2 id="六、会员态：check-vip"><a href="#六、会员态：check-vip" class="headerlink" title="六、会员态：check_vip"></a>六、会员态：<code>check_vip</code></h2><table>
+<thead>
+<tr>
+<th>项</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>路径</td>
+<td><code>GET /webapp/home/user?action=check_vip</code></td>
+</tr>
+<tr>
+<td>类方法</td>
+<td><code>Shuidi\Webapp\Home\UserController::check_vip</code></td>
+</tr>
+</tbody></table>
+<ul>
+<li>未登录（且非特定 referer）→ <code>status=1</code></li>
+<li>已是会员 → <code>status=0, data: &#123; level, company_svip, on_probation &#125;</code></li>
+<li>PayPop 用于：展示前缓存 <code>vipLevel</code>、支付成功后再确认、关窗前判断是否已是 VIP（已是则可不打取消日志）</li>
+</ul>
+<h2 id="七、关窗埋点：cancel-pay-log"><a href="#七、关窗埋点：cancel-pay-log" class="headerlink" title="七、关窗埋点：cancel_pay_log"></a>七、关窗埋点：<code>cancel_pay_log</code></h2><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">GET /pay?action=cancel_pay_log&amp;source=1</span><br></pre></td></tr></table></figure>
+
+<p>意图：把「取消支付」推进 Redis 队列做提醒日志。<br><strong>当前实现开头直接 <code>return &#123; status: 0 &#125;</code></strong>，后面入队逻辑实际未执行——前端仍会调，服务端相当于空成功。</p>
+<h2 id="八、对照表"><a href="#八、对照表" class="headerlink" title="八、对照表"></a>八、对照表</h2><table>
+<thead>
+<tr>
+<th>能力</th>
+<th>接口</th>
+<th>落点</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>建单算价</td>
+<td><code>/pay?action=do_pay</code></td>
+<td><code>pay/Index::do_pay</code> → <code>UserOrder::add_order</code></td>
+</tr>
+<tr>
+<td>可用券</td>
+<td><code>/pay?action=order_coupon_list</code></td>
+<td><code>UserOrderCoupon::get_order_coupon</code></td>
+</tr>
+<tr>
+<td>扫码 PNG</td>
+<td><code>/s360guardian/pay-sign?action=get_pay_qr</code></td>
+<td>拼落地 URL → <code>QRcode::png</code></td>
+</tr>
+<tr>
+<td>是否已付</td>
+<td><code>/pay?action=check_pay_status_by_order</code></td>
+<td><code>check_order_payed</code> + 买 VIP 日志</td>
+</tr>
+<tr>
+<td>刷新会员</td>
+<td><code>/webapp/home/user?action=check_vip</code></td>
+<td><code>request-&gt;check_vip()</code></td>
+</tr>
+<tr>
+<td>取消支付日志</td>
+<td><code>/pay?action=cancel_pay_log</code></td>
+<td>目前空成功</td>
+</tr>
+</tbody></table>
+<h2 id="九、和登录笔记的衔接"><a href="#九、和登录笔记的衔接" class="headerlink" title="九、和登录笔记的衔接"></a>九、和登录笔记的衔接</h2><ul>
+<li><code>do_pay</code> / 券列表 / <code>check_vip</code> 都依赖 Cookie 里的 <code>shuidi_user_id</code> + <code>shuidi_uid_token</code>（见上文登录态）。</li>
+<li>未登录会拦下单或返回「用户没有登录」；PayPop 侧会走登录框（<code>PcUser</code> / <code>_memberModalHandleLogin</code>），登录成功后再重新 <code>do_pay</code> 出码。</li>
+</ul>
+<hr>
+<h1 id="Wiki-后台-RBAC-设计（wikiadmin）"><a href="#Wiki-后台-RBAC-设计（wikiadmin）" class="headerlink" title="Wiki 后台 RBAC 设计（wikiadmin）"></a>Wiki 后台 RBAC 设计（wikiadmin）</h1><p>后台权限是经典 <strong>用户 → 角色 → 权限码</strong> 三层，落在 <code>app-wikiadmin</code>，库在 <code>wiki</code>。</p>
+<h2 id="一、模型关系"><a href="#一、模型关系" class="headerlink" title="一、模型关系"></a>一、模型关系</h2><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br></pre></td><td class="code"><pre><span class="line">admin_user（管理员）</span><br><span class="line">    │  N:N</span><br><span class="line">    ▼</span><br><span class="line">admin_user_role（admin_id, role_id）</span><br><span class="line">    │</span><br><span class="line">    ▼</span><br><span class="line">admin_role（role_id, name, permission_list, status）</span><br><span class="line">    │</span><br><span class="line">    ▼</span><br><span class="line">permission_list = &quot;#H22,#H22#N1,#H22#N1#L1,...&quot;（逗号拼接的权限码）</span><br></pre></td></tr></table></figure>
+
+<table>
+<thead>
+<tr>
+<th>表 / 类</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>admin_role</code> / <code>Bll\Wiki\AdminRole</code></td>
+<td>角色定义；<code>permission_list</code> 存该角色拥有的全部 code</td>
+</tr>
+<tr>
+<td><code>admin_user_role</code> / <code>Bll\Wiki\AdminUserRole</code></td>
+<td>管理员与角色多对多；一人可挂多个角色</td>
+</tr>
+<tr>
+<td><code>Wikiadmin_Permission</code></td>
+<td>拼权限树、按 code 滤菜单、按 URL 鉴权</td>
+</tr>
+<tr>
+<td><code>WikiadminUserAuthInterceptor</code></td>
+<td>登录后把多角色权限并集写进 Request</td>
+</tr>
+</tbody></table>
+<p>角色名在代码里有一批常量（如「超级用户」「审核员」「渠道人员」），业务里也常用 <code>check_user_is_rol_name(&#39;审核员&#39;)</code> 做角色级判断，和页面 code 鉴权是两套并用。</p>
+<h2 id="二、权限码怎么编"><a href="#二、权限码怎么编" class="headerlink" title="二、权限码怎么编"></a>二、权限码怎么编</h2><p>三级树，code 层层拼接：</p>
+<table>
+<thead>
+<tr>
+<th>层级</th>
+<th>示例 code</th>
+<th>来源</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Header（一级菜单）</td>
+<td><code>#H22</code></td>
+<td><code>Wikiadmin_Permission::get_all_heaer_permission_list()</code></td>
+</tr>
+<tr>
+<td>Nav / Section（分组）</td>
+<td><code>#H22#N1</code></td>
+<td>各模块 <code>*IndexView::get_nav_list()</code></td>
+</tr>
+<tr>
+<td>Leaf（具体页面）</td>
+<td><code>#H22#N1#L1</code></td>
+<td>同上，带 <code>url</code>，可有 <code>sub_pages</code></td>
+</tr>
+</tbody></table>
+<p>例（水滴会员订单）：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line">#H22                          水滴会员订单（顶栏）</span><br><span class="line">  #H22#N1                     水滴会员订单（分组）</span><br><span class="line">    #H22#N1#L1  → /shuidi-manage/shuidi-vip-order-manage</span><br><span class="line">    #H22#N1#L2  → /shuidi-manage/shuidi-vip-transform</span><br><span class="line">  #H22#N2                     数据地图</span><br><span class="line">    ...</span><br></pre></td></tr></table></figure>
+
+<p>权限树运行时拼装：扫 <code>view/wikiadmin/*/</code> 各模块 <code>get_nav_list(true)</code>，挂到对应 Header 的 <code>child</code> 上。新页面 = 在对应 Index 的 <code>get_nav_list</code> 里加一项（url + code）。</p>
+<h2 id="三、配置入口"><a href="#三、配置入口" class="headerlink" title="三、配置入口"></a>三、配置入口</h2><table>
+<thead>
+<tr>
+<th>能力</th>
+<th>路由 / 接口</th>
+<th>逻辑</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>给角色勾权限</td>
+<td><code>/user/rolepermission/?role_id=</code> → <code>update_role_permission</code></td>
+<td>把勾选的 code 逗号串写入 <code>admin_role.permission_list</code></td>
+</tr>
+<tr>
+<td>给用户挂角色</td>
+<td><code>/user/adminpermission/?admin_id=</code> → <code>update_user_role</code></td>
+<td>先删该用户全部角色，再按 <code>role_list</code> 重插</td>
+</tr>
+</tbody></table>
+<p>多角色时权限取<strong>并集</strong>：拦截器把各角色 <code>permission_list</code> 拼成一串再 <code>explode</code> 去重。</p>
+<h2 id="四、请求时如何生效"><a href="#四、请求时如何生效" class="headerlink" title="四、请求时如何生效"></a>四、请求时如何生效</h2><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><span class="line">Cookie: wiki_admin_id + wikiadmin_uid_token(=sign(admin_id))</span><br><span class="line">  → WikiadminUserAuthInterceptor</span><br><span class="line">       验签 → set_adminid</span><br><span class="line">       查 admin_user_role → 查 admin_role</span><br><span class="line">       合并 permission_list → request-&gt;set_permission(...)</span><br><span class="line">  → 页面渲染 / 访问时 Wikiadmin_Permission</span><br><span class="line">       get_allow_header_list / filter_permission：菜单只显示有 code 的项</span><br><span class="line">       check_sub_permission：当前 URI 必须在「有权限叶子的 url + sub_pages」白名单，否则 die(&#x27;permission denied!!!&#x27;)</span><br></pre></td></tr></table></figure>
+
+<p><code>WikiadminRequest::get_permission()</code> 返回形如 <code>&#123; &quot;#H22&quot;: 1, &quot;#H22#N1#L1&quot;: 1, ... &#125;</code> 的关联数组，方便 <code>if ($permission[$code])</code>。</p>
+<p>白名单里还固定放了 <code>/</code>、<code>/changepwd/change-password/</code>。</p>
+<h2 id="五、和「按角色名判断」的区别"><a href="#五、和「按角色名判断」的区别" class="headerlink" title="五、和「按角色名判断」的区别"></a>五、和「按角色名判断」的区别</h2><table>
+<thead>
+<tr>
+<th>方式</th>
+<th>用途</th>
+<th>例子</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>权限码 + URL</td>
+<td>菜单可见性、进页拦截</td>
+<td>有 <code>#H22#N1#L1</code> 才能打开订单表</td>
+</tr>
+<tr>
+<td>角色名</td>
+<td>业务分支（数据范围、操作按钮）</td>
+<td><code>check_user_is_rol_name(&#39;共信电销管理员&#39;)</code></td>
+</tr>
+</tbody></table>
+<p>页面能进 ≠ 业务里所有按钮都能点；细粒度操作常另写角色判断。</p>
+<h2 id="六、设计要点（分享用）"><a href="#六、设计要点（分享用）" class="headerlink" title="六、设计要点（分享用）"></a>六、设计要点（分享用）</h2><ol>
+<li><strong>RBAC 标准形态</strong>：用户不直接绑权限，只绑角色；改角色权限即可批量影响所有人。  </li>
+<li><strong>权限载体是 code 字符串</strong>，不是 ACL 表行；简单、好勾选，但 code 与 URL 靠约定维护。  </li>
+<li><strong>鉴权粒度偏「页面 URL」</strong>：拦的是进页，不是每个 action；写接口时要自己再校验，不能只靠菜单隐藏。</li>
+</ol>
+<h2 id="七、对照表"><a href="#七、对照表" class="headerlink" title="七、对照表"></a>七、对照表</h2><table>
+<thead>
+<tr>
+<th>能力</th>
+<th>落点</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>角色 CRUD / 存权限串</td>
+<td><code>Bll\Wiki\AdminRole</code> → <code>wiki.admin_role</code></td>
+</tr>
+<tr>
+<td>用户↔角色</td>
+<td><code>Bll\Wiki\AdminUserRole</code> → <code>wiki.admin_user_role</code></td>
+</tr>
+<tr>
+<td>登录灌权限</td>
+<td><code>WikiadminUserAuthInterceptor</code></td>
+</tr>
+<tr>
+<td>权限树 / 菜单 / URL 拦</td>
+<td><code>Wikiadmin_Permission</code></td>
+</tr>
+<tr>
+<td>配角色权限页</td>
+<td><code>Wikiadmin\User\RolePermissionController</code></td>
+</tr>
+<tr>
+<td>配用户角色页</td>
+<td><code>Wikiadmin\User\AdminPermissionController</code></td>
+</tr>
+</tbody></table>
+
+        </div>
+
+        
+
+        
+            <ul class="post-tags-box">
+                
+                    <li class="tag-item">
+                        <a href="/tags/%E7%99%BB%E5%BD%95/">#登录</a>&nbsp;
+                    </li>
+                
+                    <li class="tag-item">
+                        <a href="/tags/PC/">#PC</a>&nbsp;
+                    </li>
+                
+                    <li class="tag-item">
+                        <a href="/tags/%E6%94%AF%E4%BB%98/">#支付</a>&nbsp;
+                    </li>
+                
+                    <li class="tag-item">
+                        <a href="/tags/VIP/">#VIP</a>&nbsp;
+                    </li>
+                
+                    <li class="tag-item">
+                        <a href="/tags/RBAC/">#RBAC</a>&nbsp;
+                    </li>
+                
+                    <li class="tag-item">
+                        <a href="/tags/%E5%90%8E%E5%8F%B0%E6%9D%83%E9%99%90/">#后台权限</a>&nbsp;
+                    </li>
+                
+            </ul>
+        
+
+        
+            <div class="article-nav">
+                
+                
+                    <div class="article-next">
+                        <a class="next"
+                           rel="next"
+                           href="/2026/07/08/vue2%E5%8F%8C%E5%B1%82%E7%BC%93%E5%AD%98%E9%81%87%E5%88%B0%E7%9A%84%E9%97%AE%E9%A2%98/"
+                        >
+                            <span class="title flex-center">
+                                <span class="post-nav-title-item">vue2双层缓存遇到的问题</span>
+                                <span class="post-nav-item">Next posts</span>
+                            </span>
+                            <span class="right arrow-icon flex-center">
+                              <i class="fas fa-chevron-right"></i>
+                            </span>
+                        </a>
+                    </div>
+                
+            </div>
+        
+
+        
+            <div class="comment-container">
+                if (hexo-config('comment.enable') == true && hexo-config('comment.use') != "") {
+  if (hexo-config('comment.use') == "valine") {
+    @require "./valine.styl";
+
+  } else if (hexo-config('comment.use') == "gitalk") {
+    @require "./gitalk.styl";
+
+  } else if (hexo-config('comment.use') == "twikoo") {
+    @require "./twikoo.styl";
+  }
+}
+
+.comments-container {
+  display: inline-block;
+  margin-top: $component-spacing-value;
+  width: 100%;
+
+  #comment-anchor {
+    width: 100%;
+    height: 10px;
+  }
+
+  .comment-area-title {
+    width: 100%;
+    margin: 10px 0;
+    font-size: 1.38rem;
+    color: var(--default-text-color);
+
+    i {
+      color: var(--default-text-color);
+    }
+
+    +keep-tablet() {
+      margin: 5px 0;
+      font-size: 1.2rem;
+    }
+  }
+
+}
+
+            </div>
+        
+    </div>
+</div>
+
+
+                
+            </div>
+
+        </div>
+
+        <div class="page-main-content-bottom">
+            <footer class="footer">
+    <div class="info-container">
+        <div class="copyright-info info-item">
+            &copy;
+            
+              <span>2020</span>
+              -
+            
+            2026&nbsp;<i class="fas fa-heart icon-animate"></i>&nbsp;<a href="/">chenshanshu</a>
+        </div>
+        
+        <div class="theme-info info-item">
+            Powered by <a target="_blank" href="https://hexo.io">Hexo</a>&nbsp;|&nbsp;Theme&nbsp;<a class="theme-version" target="_blank" href="https://github.com/XPoet/hexo-theme-keep">Keep v3.4.5</a>
+        </div>
+        
+        
+    </div>
+</footer>
+
+        </div>
+    </div>
+
+    
+        <div class="post-tools">
+            <div class="post-tools-container">
+    <ul class="tools-list">
+        <!-- TOC aside toggle -->
+        
+            <li class="tools-item page-aside-toggle">
+                <i class="fas fa-outdent"></i>
+            </li>
+        
+
+        <!-- go comment -->
+        
+            <li class="go-comment">
+                <i class="fas fa-comment"></i>
+            </li>
+        
+    </ul>
+</div>
+
+        </div>
+    
+
+    <div class="right-bottom-side-tools">
+        <div class="side-tools-container">
+    <ul class="side-tools-list">
+        <li class="tools-item tool-font-adjust-plus flex-center">
+            <i class="fas fa-search-plus"></i>
+        </li>
+
+        <li class="tools-item tool-font-adjust-minus flex-center">
+            <i class="fas fa-search-minus"></i>
+        </li>
+
+        <li class="tools-item tool-expand-width flex-center">
+            <i class="fas fa-arrows-alt-h"></i>
+        </li>
+
+        <li class="tools-item tool-dark-light-toggle flex-center">
+            <i class="fas fa-moon"></i>
+        </li>
+
+        <!-- rss -->
+        
+
+        
+            <li class="tools-item tool-scroll-to-top flex-center">
+                <i class="fas fa-arrow-up"></i>
+            </li>
+        
+
+        <li class="tools-item tool-scroll-to-bottom flex-center">
+            <i class="fas fa-arrow-down"></i>
+        </li>
+    </ul>
+
+    <ul class="exposed-tools-list">
+        <li class="tools-item tool-toggle-show flex-center">
+            <i class="fas fa-cog fa-spin"></i>
+        </li>
+        
+    </ul>
+</div>
+
+    </div>
+
+    
+        <aside class="page-aside">
+            <div class="post-toc-wrap">
+    <div class="post-toc">
+        <ol class="nav"><li class="nav-item nav-level-1"><a class="nav-link" href="#PC-%E7%99%BB%E5%BD%95%E6%9C%8D%E5%8A%A1%E7%AB%AF%E5%AE%9E%E7%8E%B0%EF%BC%88%E6%89%AB%E7%A0%81-%E6%89%8B%E6%9C%BA%E9%AA%8C%E8%AF%81%E7%A0%81-%E5%AF%86%E7%A0%81%EF%BC%89"><span class="nav-number">1.</span> <span class="nav-text">PC 登录服务端实现（扫码 &#x2F; 手机验证码 &#x2F; 密码）</span></a><ol class="nav-child"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E7%99%BB%E5%BD%95%E6%80%81-Cookie%EF%BC%9A%E6%80%8E%E4%B9%88%E5%86%99%E3%80%81%E6%80%8E%E4%B9%88%E9%AA%8C"><span class="nav-number">1.1.</span> <span class="nav-text">登录态 Cookie：怎么写、怎么验</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%86%99%E5%85%A5%E6%97%B6%E6%9C%BA%E4%B8%8E%E6%96%B9%E5%BC%8F"><span class="nav-number">1.1.1.</span> <span class="nav-text">写入时机与方式</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%90%8E%E7%BB%AD%E8%AF%B7%E6%B1%82%E4%BD%95%E6%97%B6%E6%A0%A1%E9%AA%8C"><span class="nav-number">1.1.2.</span> <span class="nav-text">后续请求何时校验</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%80%E3%80%81%E6%89%AB%E7%A0%81%E7%99%BB%E5%BD%95%EF%BC%88%E5%B0%8F%E7%A8%8B%E5%BA%8F%E6%89%AB%E7%A0%81%E5%90%8C%E6%AD%A5-PC%EF%BC%89"><span class="nav-number">1.2.</span> <span class="nav-text">一、扫码登录（小程序扫码同步 PC）</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#1-%E7%94%B3%E8%AF%B7-longpoll-token"><span class="nav-number">1.2.1.</span> <span class="nav-text">1. 申请 longpoll token</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#2-%E7%94%9F%E6%88%90%E5%B0%8F%E7%A8%8B%E5%BA%8F%E7%99%BB%E5%BD%95%E4%BA%8C%E7%BB%B4%E7%A0%81"><span class="nav-number">1.2.2.</span> <span class="nav-text">2. 生成小程序登录二维码</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#3-%E5%B0%8F%E7%A8%8B%E5%BA%8F%E4%BE%A7%E7%A1%AE%E8%AE%A4%E5%90%8E%E6%8E%A8%E9%80%81-PC"><span class="nav-number">1.2.3.</span> <span class="nav-text">3. 小程序侧确认后推送 PC</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#4-PC-%E9%95%BF%E8%BD%AE%E8%AF%A2%E6%8B%BF%E7%BB%93%E6%9E%9C"><span class="nav-number">1.2.4.</span> <span class="nav-text">4. PC 长轮询拿结果</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#5-%E7%9C%9F%E6%AD%A3%E8%90%BD%E7%99%BB%E5%BD%95%E6%80%81"><span class="nav-number">1.2.5.</span> <span class="nav-text">5. 真正落登录态</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%89%AB%E7%A0%81%E6%B5%81%E7%A8%8B%E7%AE%80%E5%9B%BE"><span class="nav-number">1.2.6.</span> <span class="nav-text">扫码流程简图</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BA%8C%E3%80%81%E6%89%8B%E6%9C%BA%E5%8F%B7%E9%AA%8C%E8%AF%81%E7%A0%81%E7%99%BB%E5%BD%95"><span class="nav-number">1.3.</span> <span class="nav-text">二、手机号验证码登录</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#1-%E8%8E%B7%E5%8F%96%E7%9F%AD%E4%BF%A1%E9%AA%8C%E8%AF%81%E7%A0%81"><span class="nav-number">1.3.1.</span> <span class="nav-text">1. 获取短信验证码</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#2-%E7%9F%AD%E4%BF%A1%E7%99%BB%E5%BD%95-%E8%87%AA%E5%8A%A8%E6%B3%A8%E5%86%8C"><span class="nav-number">1.3.2.</span> <span class="nav-text">2. 短信登录 &#x2F; 自动注册</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E7%9F%AD%E4%BF%A1%E7%99%BB%E5%BD%95%E7%AE%80%E5%9B%BE"><span class="nav-number">1.3.3.</span> <span class="nav-text">短信登录简图</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%89%E3%80%81%E6%89%8B%E6%9C%BA%E5%8F%B7-%E7%94%A8%E6%88%B7%E5%90%8D-%E5%AF%86%E7%A0%81%E7%99%BB%E5%BD%95"><span class="nav-number">1.4.</span> <span class="nav-text">三、手机号&#x2F;用户名 + 密码登录</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#1-%E6%8E%A5%E5%8F%A3%E6%A0%A1%E9%AA%8C%E6%B5%81%E7%A8%8B"><span class="nav-number">1.4.1.</span> <span class="nav-text">1. 接口校验流程</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#2-%E5%BA%93%E9%87%8C%E5%AF%86%E7%A0%81%E6%80%8E%E4%B9%88%E5%AD%98%E3%80%81%E6%80%8E%E4%B9%88%E9%AA%8C"><span class="nav-number">1.4.2.</span> <span class="nav-text">2. 库里密码怎么存、怎么验</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%AF%86%E7%A0%81%E7%99%BB%E5%BD%95%E7%AE%80%E5%9B%BE"><span class="nav-number">1.4.3.</span> <span class="nav-text">密码登录简图</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%9B%9B%E3%80%81%E5%AF%B9%E7%85%A7%E8%A1%A8"><span class="nav-number">1.5.</span> <span class="nav-text">四、对照表</span></a></li></ol></li><li class="nav-item nav-level-1"><a class="nav-link" href="#PC-VIP-%E6%94%AF%E4%BB%98%E5%BC%B9%E7%AA%97%EF%BC%88PayPop%EF%BC%89%E6%9C%8D%E5%8A%A1%E7%AB%AF%E6%8E%A5%E5%8F%A3"><span class="nav-number">2.</span> <span class="nav-text">PC VIP 支付弹窗（PayPop）服务端接口</span></a><ol class="nav-child"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%80%E3%80%81%E4%B8%BB%E6%B5%81%E7%A8%8B"><span class="nav-number">2.1.</span> <span class="nav-text">一、主流程</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BA%8C%E3%80%81%E4%B8%8B%E5%8D%95%EF%BC%9Ado-pay"><span class="nav-number">2.2.</span> <span class="nav-text">二、下单：do_pay</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%85%B3%E9%94%AE%E5%85%A5%E5%8F%82%EF%BC%88PC-VIP-%E5%B8%B8%E8%A7%81%EF%BC%89"><span class="nav-number">2.2.1.</span> <span class="nav-text">关键入参（PC VIP 常见）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%9C%8D%E5%8A%A1%E7%AB%AF%E6%A0%B8%E5%BF%83%E6%AD%A5%E9%AA%A4"><span class="nav-number">2.2.2.</span> <span class="nav-text">服务端核心步骤</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%88%90%E5%8A%9F%E8%BF%94%E5%9B%9E%EF%BC%88%E5%BE%AE%E4%BF%A1-%E6%94%AF%E4%BB%98%E5%AE%9D%E6%89%AB%E7%A0%81%E7%B1%BB%EF%BC%89"><span class="nav-number">2.2.3.</span> <span class="nav-text">成功返回（微信 &#x2F; 支付宝扫码类）</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%89%E3%80%81%E4%BC%98%E6%83%A0%E5%88%B8%EF%BC%9Aorder-coupon-list"><span class="nav-number">2.3.</span> <span class="nav-text">三、优惠券：order_coupon_list</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%9B%9B%E3%80%81%E4%BA%8C%E7%BB%B4%E7%A0%81%EF%BC%9Aget-pay-qr"><span class="nav-number">2.4.</span> <span class="nav-text">四、二维码：get_pay_qr</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BA%94%E3%80%81%E8%BD%AE%E8%AF%A2%EF%BC%9Acheck-pay-status-by-order"><span class="nav-number">2.5.</span> <span class="nav-text">五、轮询：check_pay_status_by_order</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%85%AD%E3%80%81%E4%BC%9A%E5%91%98%E6%80%81%EF%BC%9Acheck-vip"><span class="nav-number">2.6.</span> <span class="nav-text">六、会员态：check_vip</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%83%E3%80%81%E5%85%B3%E7%AA%97%E5%9F%8B%E7%82%B9%EF%BC%9Acancel-pay-log"><span class="nav-number">2.7.</span> <span class="nav-text">七、关窗埋点：cancel_pay_log</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%85%AB%E3%80%81%E5%AF%B9%E7%85%A7%E8%A1%A8"><span class="nav-number">2.8.</span> <span class="nav-text">八、对照表</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B9%9D%E3%80%81%E5%92%8C%E7%99%BB%E5%BD%95%E7%AC%94%E8%AE%B0%E7%9A%84%E8%A1%94%E6%8E%A5"><span class="nav-number">2.9.</span> <span class="nav-text">九、和登录笔记的衔接</span></a></li></ol></li><li class="nav-item nav-level-1"><a class="nav-link" href="#Wiki-%E5%90%8E%E5%8F%B0-RBAC-%E8%AE%BE%E8%AE%A1%EF%BC%88wikiadmin%EF%BC%89"><span class="nav-number">3.</span> <span class="nav-text">Wiki 后台 RBAC 设计（wikiadmin）</span></a><ol class="nav-child"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%80%E3%80%81%E6%A8%A1%E5%9E%8B%E5%85%B3%E7%B3%BB"><span class="nav-number">3.1.</span> <span class="nav-text">一、模型关系</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BA%8C%E3%80%81%E6%9D%83%E9%99%90%E7%A0%81%E6%80%8E%E4%B9%88%E7%BC%96"><span class="nav-number">3.2.</span> <span class="nav-text">二、权限码怎么编</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%89%E3%80%81%E9%85%8D%E7%BD%AE%E5%85%A5%E5%8F%A3"><span class="nav-number">3.3.</span> <span class="nav-text">三、配置入口</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%9B%9B%E3%80%81%E8%AF%B7%E6%B1%82%E6%97%B6%E5%A6%82%E4%BD%95%E7%94%9F%E6%95%88"><span class="nav-number">3.4.</span> <span class="nav-text">四、请求时如何生效</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BA%94%E3%80%81%E5%92%8C%E3%80%8C%E6%8C%89%E8%A7%92%E8%89%B2%E5%90%8D%E5%88%A4%E6%96%AD%E3%80%8D%E7%9A%84%E5%8C%BA%E5%88%AB"><span class="nav-number">3.5.</span> <span class="nav-text">五、和「按角色名判断」的区别</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%85%AD%E3%80%81%E8%AE%BE%E8%AE%A1%E8%A6%81%E7%82%B9%EF%BC%88%E5%88%86%E4%BA%AB%E7%94%A8%EF%BC%89"><span class="nav-number">3.6.</span> <span class="nav-text">六、设计要点（分享用）</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%83%E3%80%81%E5%AF%B9%E7%85%A7%E8%A1%A8"><span class="nav-number">3.7.</span> <span class="nav-text">七、对照表</span></a></li></ol></li></ol>
+    </div>
+</div>
+        </aside>
+    
+
+    <div class="image-viewer-container">
+    <img src="">
+</div>
+
+
+    
+        <div class="search-pop-overlay">
+    <div class="popup search-popup">
+        <div class="search-header">
+          <span class="search-input-field-pre">
+            <i class="fas fa-keyboard"></i>
+          </span>
+            <div class="search-input-container">
+                <input autocomplete="off"
+                       autocorrect="off"
+                       autocapitalize="off"
+                       placeholder="Search..."
+                       spellcheck="false"
+                       type="search"
+                       class="search-input"
+                >
+            </div>
+            <span class="popup-btn-close">
+                <i class="fas fa-times"></i>
+            </span>
+        </div>
+        <div id="search-result">
+            <div id="no-result">
+                <i class="fas fa-spinner fa-pulse fa-5x fa-fw"></i>
+            </div>
+        </div>
+    </div>
+</div>
+
+    
+
+</main>
+
+
+
+
+<script src="/js/utils.js"></script>
+
+<script src="/js/main.js"></script>
+
+<script src="/js/header-shrink.js"></script>
+
+<script src="/js/back2top.js"></script>
+
+<script src="/js/dark-light-toggle.js"></script>
+
+
+
+    
+<script src="/js/local-search.js"></script>
+
+
+
+
+    
+<script src="/js/code-copy.js"></script>
+
+
+
+
+    
+<script src="/js/lazyload.js"></script>
+
+
+
+<div class="post-scripts">
+    
+        
+<script src="/js/left-side-toggle.js"></script>
+
+<script src="/js/libs/anime.min.js"></script>
+
+<script src="/js/toc.js"></script>
+
+    
+</div>
+
+
+
+</body>
+</html>

@@ -4,7 +4,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ImageCropper 图片旋转裁剪插件</title>
+    <title>ImageCropper 图片编辑插件</title>
     <link rel="stylesheet" href="./image-cropper.css">
     <style>
         body {
@@ -105,7 +105,7 @@
 
 <body>
     <nav class="nav"><a class="back" href="../index.html">← 返回工具列表</a></nav>
-    <h1>ImageCropper 图片旋转裁剪</h1>
+    <h1>ImageCropper 图片编辑：裁剪 / 马赛克 / 水印</h1>
     <div class="page">
         <!-- 插件挂载容器 -->
         <div id="cropper"></div>
@@ -135,7 +135,9 @@
                 resultUrl = canvas.toDataURL('image/png')
                 resultEl.innerHTML = '<img src="' + resultUrl + '" alt="裁剪结果">'
                 infoEl.textContent = '尺寸 ' + canvas.width + ' × ' + canvas.height +
-                    ' px ｜ 旋转 ' + Math.round(data.rotate) + '° ｜ 缩放 ' + Math.round(data.zoom * 100) + '%'
+                    ' px ｜ 旋转 ' + Math.round(data.rotate) + '° ｜ 缩放 ' + Math.round(data.zoom * 100) + '%' +
+                    (data.mosaicStrokes ? ' ｜ 马赛克 ' + data.mosaicStrokes + ' 笔' : '') +
+                    (data.watermark.text ? ' ｜ 水印「' + data.watermark.text + '」' : '')
                 downloadBtn.disabled = false
             },
             onError: function (err) {

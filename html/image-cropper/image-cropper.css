@@ -180,6 +180,27 @@
 .ic-handle--e { right: -2px; }
 .ic-handle--w { left: -2px; }
 
+/* ---------- 马赛克画笔 ---------- */
+.ic.is-mosaic .ic-stage {
+  cursor: none;
+}
+
+.ic-brush {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 2;
+  display: none;
+  border: 2px solid #fff;
+  border-radius: 50%;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.6), inset 0 0 0 1px rgba(0, 0, 0, 0.4);
+  pointer-events: none;
+}
+
+.ic:not(.is-mosaic) .ic-brush {
+  display: none !important;
+}
+
 /* ---------- 空状态 ---------- */
 .ic-empty {
   position: absolute;
@@ -224,6 +245,92 @@
   gap: 14px;
   padding: 16px;
   border-top: 1px solid var(--ic-border);
+}
+
+/* 功能标签页 */
+.ic-tabs {
+  display: flex;
+  gap: 4px;
+  padding: 3px;
+  background: #f3f4f6;
+  border-radius: 10px;
+}
+
+.ic-tab {
+  flex: 1;
+  height: 32px;
+  color: var(--ic-text-2);
+  background: transparent;
+  border: 0;
+  border-radius: 8px;
+  transition: color 0.2s, background-color 0.2s, box-shadow 0.2s;
+}
+
+.ic-tab:hover:not(:disabled) {
+  color: var(--ic-primary);
+}
+
+.ic-tab.is-active {
+  color: var(--ic-primary);
+  background: #fff;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+/* 各功能面板 */
+.ic-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.ic-panel[hidden] {
+  display: none;
+}
+
+.ic-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.ic-tip {
+  flex: 1;
+  min-width: 180px;
+  color: var(--ic-text-2);
+  font-size: 12px;
+}
+
+/* 水印文字输入框 */
+.ic-input {
+  flex: 1;
+  min-width: 0;
+  height: 36px;
+  padding: 0 12px;
+  color: var(--ic-text);
+  font: inherit;
+  background: #fff;
+  border: 1px solid var(--ic-border);
+  border-radius: 8px;
+  outline: none;
+  user-select: text;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.ic-input:focus {
+  border-color: var(--ic-primary);
+  box-shadow: 0 0 0 3px rgba(79, 107, 255, 0.15);
+}
+
+.ic-color {
+  flex: none;
+  width: 40px;
+  height: 36px;
+  padding: 3px;
+  background: #fff;
+  border: 1px solid var(--ic-border);
+  border-radius: 8px;
+  cursor: pointer;
 }
 
 .ic-ratios {

@@ -114,34 +114,59 @@ KEEP.initUtils = () => {
       });
     },
 
-    // toggle content area width
+    // toggle content area width（仅桌面展开占满；窄屏清掉行内宽度，交给主题响应式）
     contentAreaWidthAdjust() {
       const toolExpandDom = document.querySelector('.tool-expand-width');
       const headerContentDom = document.querySelector('.header-content');
       const mainContentDom = document.querySelector('.main-content');
+      if (!toolExpandDom || !headerContentDom || !mainContentDom) return;
       const iconDom = toolExpandDom.querySelector('i');
 
       const defaultMaxWidth = KEEP.theme_config.style.content_max_width || '1000px';
-      const expandMaxWidth = '90%';
+      const expandMaxWidth = '100%';
       let headerMaxWidth = defaultMaxWidth;
 
       let isExpand = false;
+      const isNarrowScreen = () => window.matchMedia('(max-width: 780px)').matches;
 
       if (KEEP.theme_config.style.first_screen.enable === true && window.location.pathname === '/') {
-        headerMaxWidth = parseInt(defaultMaxWidth) * 1.2 + 'px';
+        const n = parseInt(defaultMaxWidth, 10);
+        if (!Number.isNaN(n)) headerMaxWidth = n * 1.2 + 'px';
       }
 
-      const setPageWidth = (isExpand) => {
-        KEEP.styleStatus.isExpandPageWidth = isExpand;
+      const clearInlineWidth = () => {
+        headerContentDom.style.maxWidth = '';
+        headerContentDom.style.width = '';
+        mainContentDom.style.maxWidth = '';
+        mainContentDom.style.width = '';
+      };
+
+      const setPageWidth = (expand) => {
+        KEEP.styleStatus.isExpandPageWidth = expand;
         KEEP.setStyleStatus();
-        if (isExpand) {
+
+        // 移动端/平板：不写行内宽高，避免破坏主题媒体查询
+        if (isNarrowScreen()) {
+          clearInlineWidth();
+          if (iconDom) {
+            iconDom.classList.remove('fa-compress-arrows-alt');
+            iconDom.classList.add('fa-arrows-alt-h');
+          }
+          return;
+        }
+
+        if (expand) {
           iconDom.classList.remove('fa-arrows-alt-h');
           iconDom.classList.add('fa-compress-arrows-alt');
+          headerContentDom.style.width = expandMaxWidth;
           headerContentDom.style.maxWidth = expandMaxWidth;
+          mainContentDom.style.width = expandMaxWidth;
           mainContentDom.style.maxWidth = expandMaxWidth;
         } else {
           iconDom.classList.remove('fa-compress-arrows-alt');
           iconDom.classList.add('fa-arrows-alt-h');
+          headerContentDom.style.width = '';
+          mainContentDom.style.width = '';
           headerContentDom.style.maxWidth = headerMaxWidth;
           mainContentDom.style.maxWidth = defaultMaxWidth;
         }
@@ -150,19 +175,22 @@ KEEP.initUtils = () => {
       const initPageWidth = () => {
         const styleStatus = KEEP.getStyleStatus();
         if (styleStatus) {
-          isExpand = styleStatus.isExpandPageWidth;
-          setPageWidth(isExpand);
+          isExpand = Boolean(styleStatus.isExpandPageWidth);
         }
+        setPageWidth(isExpand);
       }
 
       initPageWidth();
 
       toolExpandDom.addEventListener('click', () => {
+        if (isNarrowScreen()) return;
         isExpand = !isExpand;
-        setPageWidth(isExpand)
+        setPageWidth(isExpand);
       });
 
-
+      window.addEventListener('resize', () => {
+        setPageWidth(isExpand);
+      });
     },
 
     // go comment anchor
